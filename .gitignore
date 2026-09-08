@@ -10,3 +10,5 @@ wheels/
 # Virtual environments
 .venv/
 .env
+# Local planning notes (not part of the public repo)
+linux-security-monitor-step-1.md
