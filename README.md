@@ -1,6 +1,9 @@
 # Linux Security Monitor
 
-A Linux security monitoring tool I'm building in public, one milestone at a time, to learn systems programming and security concepts.
+[![CI](https://github.com/nextking12/security_monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/nextking12/security_monitor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+A Linux security monitoring tool I'm building in public, one milestone at a time, to learn systems programming, cloud security, and infrastructure-as-code.
 
 ## Current status: Milestone 2
 
@@ -38,6 +41,25 @@ Or run the module directly:
 
 ```bash
 uv run python src/security_monitor/main.py
+```
+
+## Cloud Lab (OpenTofu + AWS)
+
+The [`infra/`](infra/README.md) directory provisions a minimal, hardened AWS lab environment that runs `security-monitor` on boot and uploads JSON snapshots to S3:
+
+- **EC2** (`t3.micro`, Amazon Linux 2023) with **IMDSv2 enforced**
+- **Security Group** with **zero inbound ports open** (managed via AWS SSM instead of exposing SSH)
+- **IAM Role** with least-privilege `s3:PutObject` scoped to `snapshots/*` (no hardcoded keys)
+- **Private S3 bucket** with public access blocked and clean `tofu destroy` teardown
+
+See [`infra/README.md`](infra/README.md) for deployment and teardown instructions.
+
+## Development
+
+Run the test suite:
+
+```bash
+uv run pytest
 ```
 
 ## Roadmap
