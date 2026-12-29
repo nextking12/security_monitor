@@ -12,3 +12,14 @@ wheels/
 .env
 # Local planning notes (not part of the public repo)
 linux-security-monitor-step-1.md
+
+# OpenTofu / Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
